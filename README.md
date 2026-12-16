@@ -1,42 +1,32 @@
-# ArcSight MCP — Stop Cursor & Claude from Breaking Working Code
+# ArcSight MCP
 
-**ArcSight** gives Cursor, Claude Code, and Windsurf deterministic x-ray vision into your codebase's dependency graph (TypeScript, JavaScript, Python, and PHP).
+ArcSight reports which files depend on a file before an agent edits it. The server is local stdio. It reads the repository you point it at. A tool call does not upload source.
 
-One command automatically configures your MCP server and agent guardrails so your AI checks downstream blast radius—and stops to ask confirmation—before editing high-impact shared files.
+The tools are `check_file_impact`, `check_diff_impact`, `plan_fix`, and `architecture_status`.
 
-## Quickstart (30 Seconds)
+## Install
 
-Run this inside the root of any Git repository:
+In a small git repository, add this to `.cursor/mcp.json`. This does not run `init` and does not scan the repository.
 
-```bash
-npx arcsight init
+```json
+{
+  "mcpServers": {
+    "arcsight": {
+      "command": "npx",
+      "args": ["-y", "arcsight@1.0.31", "mcp"]
+    }
+  }
+}
 ```
 
-Then **reload Cursor** (or restart Claude Code once) so the `arcsight` MCP server activates.
+Reload the editor. Automatic fixes and Git hooks stay off.
 
-### What `npx arcsight init` Does
-1. **Auto-configures your AI editors:** Writes `.cursor/mcp.json`, `.mcp.json` (Claude Code), and `.windsurf/mcp.json` pointing to `npx -y arcsight mcp`.
-2. **Injects pre-edit guardrails:** Adds `.cursor/rules/arcsight.mdc` and a marked block in `CLAUDE.md` instructing the agent to run `check_file_impact` before editing shared files and `architecture_status` before finishing.
-3. **Reveals single points of failure:** Immediately prints your top shared hubs in plain English (e.g., `src/auth/session — 26 files depend on this. It sits on Login.`).
+`npx arcsight@1.0.31 init` asks before it writes. Declining writes nothing. A repository over 4,000 files, 32 MB, or a single file over 1 MB is refused before the impact tools read it.
 
-## MCP Tools Included
-* **`check_file_impact`**: Computes direct callers and full downstream blast radius before an agent edits a file. Flags high-impact hubs (`>20` dependents) and instructs the agent to stop and confirm.
-* **`architecture_status`**: Verifies that recent edits did not introduce new circular dependencies or structural regressions.
-
-## Privacy & Security
-* **100% Local:** All dependency parsing and graph analysis run locally on your machine. Your source code is never uploaded.
-* **Free:** All CLI and MCP commands are free to use via `npx arcsight init`.
-
-## Server entrypoint
-
-This repository does not contain the ArcSight engine. `index.js` starts the published `arcsight@1.0.30` package over stdio:
-
-```bash
-npm install
-node index.js
-```
+This repository does not contain the engine. `index.js` starts `arcsight@1.0.31`.
 
 ## Links
-* Website & Observatory Reports: [https://arcsight.ai](https://arcsight.ai)
-* npm Package: [https://www.npmjs.com/package/arcsight](https://www.npmjs.com/package/arcsight)
-* Issues & Feedback: [Open an issue](https://github.com/joepenmandev/arcsight-mcp/issues)
+
+* Website: [https://arcsight.ai](https://arcsight.ai)
+* npm: [https://www.npmjs.com/package/arcsight](https://www.npmjs.com/package/arcsight)
+* Issues: [https://github.com/joepenmandev/arcsight-mcp/issues](https://github.com/joepenmandev/arcsight-mcp/issues)

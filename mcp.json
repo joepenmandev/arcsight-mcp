@@ -2,7 +2,7 @@
   "mcpServers": {
     "arcsight": {
       "command": "npx",
-      "args": ["-y", "arcsight", "mcp"]
+      "args": ["-y", "arcsight@1.0.31", "mcp"]
     }
   }
 }

@@ -7,12 +7,12 @@
     "url": "https://github.com/joepenmandev/arcsight-mcp",
     "source": "github"
   },
-  "version": "1.0.30",
+  "version": "1.0.31",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "arcsight-mcp",
-      "version": "1.0.30",
+      "version": "1.0.31",
       "transport": {
         "type": "stdio"
       }

@@ -1,8 +1,8 @@
 {
   "name": "arcsight-mcp",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "mcpName": "io.github.joepenmandev/arcsight",
-  "description": "Local blast-radius guardrail for Cursor, Claude Code, and Windsurf. Starts the published arcsight MCP server.",
+  "description": "Local change-impact MCP server for Cursor and Claude Code. Starts arcsight@1.0.31.",
   "license": "MIT",
   "type": "commonjs",
   "main": "index.js",
@@ -37,6 +37,6 @@
     "node": ">=18"
   },
   "dependencies": {
-    "arcsight": "1.0.30"
+    "arcsight": "1.0.31"
   }
 }
